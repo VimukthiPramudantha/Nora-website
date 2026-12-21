@@ -1,7 +1,6 @@
 import React from "react";
 import ThemeContext from "../../../contexts/ThemeContext";
 
-// import FourDots from './FourDots';
 import TripleDots from "./TripleDots";
 import patternLight from "../../../assets/images/pattern-light.svg";
 import patternDark from "../../../assets/images/pattern-dark.svg";
