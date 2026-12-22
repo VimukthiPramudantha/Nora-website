@@ -1,13 +1,78 @@
 import React from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 
 import AppInterfaceLeftImg from "../../../assets/images/app-interface-left.webp";
 import AppInterfaceCenterImg from "../../../assets/images/app-interface-center.webp";
 import AppInterfaceRightImg from "../../../assets/images/app-interface-right.webp";
-import useOnScreen from "../../../hooks/useOnScreen";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const AppInterface = () => {
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const isVisible = useOnScreen(containerRef, { threshold: [0.5] });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
+          },
+        });
+
+        tl.from(".saying", {
+          opacity: 0,
+          y: 30,
+          rotateX: 20,
+          transformPerspective: 1000,
+          duration: 0.7,
+          ease: "power3.out",
+        })
+          .from(
+            ".ui-center",
+            {
+              opacity: 0,
+              y: 60,
+              scale: 0.85,
+              rotateX: 15,
+              transformPerspective: 1200,
+              duration: 0.8,
+              ease: "power3.out",
+            },
+            "-=0.4",
+          )
+          .from(
+            ".ui-left",
+            {
+              opacity: 0,
+              x: 50,
+              rotateY: 22,
+              transformPerspective: 1200,
+              duration: 0.8,
+              ease: "power3.out",
+            },
+            "-=0.6",
+          )
+          .from(
+            ".ui-right",
+            {
+              opacity: 0,
+              x: -50,
+              rotateY: -22,
+              transformPerspective: 1200,
+              duration: 0.8,
+              ease: "power3.out",
+            },
+            "-=0.8",
+          );
+      });
+    },
+    { scope: containerRef },
+  );
 
   return (
     <div
@@ -19,28 +84,23 @@ const AppInterface = () => {
           With an inspiring user interface
         </p>
       </div>
-      <div className="relative flex items-center justify-center overflow-hidden">
+      <div
+        className="relative flex items-center justify-center overflow-hidden"
+        style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
+      >
         <img
           src={AppInterfaceLeftImg}
-          className={`absolute top-0 -translate-x-4 translate-y-6 scale-[0.75] rounded-xl shadow-[0px_0px_30px_0px_rgba(0,0,0,0.25)] transition-transform sm:-translate-y-4 lg:-translate-x-20 ${
-            isVisible &&
-            "!-translate-x-8 md:!-translate-x-20 lg:!-translate-x-28"
-          }`}
+          className="ui-left absolute top-0 -translate-x-8 translate-y-6 scale-[0.75] rounded-xl shadow-[0px_0px_30px_0px_rgba(0,0,0,0.25)] sm:-translate-y-4 md:-translate-x-20 lg:-translate-x-28"
           alt="App interface left image"
         />
         <img
           src={AppInterfaceCenterImg}
-          className={`absolute top-0 z-10 translate-y-2 scale-[0.75] rounded-xl shadow-[0px_15px_30px_0px_rgba(0,0,0,0.25)] transition-transform sm:-translate-y-4 ${
-            isVisible &&
-            "!-translate-y-2 sm:!-translate-y-8 md:!-translate-y-12 lg:!-translate-y-16"
-          }`}
+          className="ui-center absolute top-0 z-10 -translate-y-2 scale-[0.75] rounded-xl shadow-[0px_15px_30px_0px_rgba(0,0,0,0.25)] sm:-translate-y-8 md:-translate-y-12 lg:-translate-y-16"
           alt="App interface center image"
         />
         <img
           src={AppInterfaceRightImg}
-          className={`absolute top-0 translate-x-4 translate-y-8 scale-[0.75] rounded-xl shadow-[0px_0px_30px_0px_rgba(0,0,0,0.25)] transition-transform sm:!translate-y-0 lg:translate-x-20 ${
-            isVisible && "!translate-x-8 md:!translate-x-20 lg:!translate-x-28"
-          }`}
+          className="ui-right absolute top-0 translate-x-8 translate-y-8 scale-[0.75] rounded-xl shadow-[0px_0px_30px_0px_rgba(0,0,0,0.25)] sm:translate-y-0 md:translate-x-20 lg:translate-x-28"
           alt="App interface right image"
         />
       </div>
